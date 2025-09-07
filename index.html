@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel May - Portfólio</title>
+    <link rel="icon" href="https://i.ibb.co/gM7Z3Q2h/Sem-T-tulo-1-Recuperado.png" type="image/png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet"> <!-- Fonte Righteous -->
+
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+/* Estilizando a barra de rolagem */
+::-webkit-scrollbar {
+    width: 10px; /* Largura da barra de rolagem */
+    height: 12px; /* Altura da barra de rolagem horizontal */
+}
+
+/* Estilo do "thumb" (parte que o usuário arrasta) */
+::-webkit-scrollbar-thumb {
+    background-color: #5d5d5d; /* Cor do thumb */
+    border-radius: 5px; /* Arredondar os cantos */
+}
+
+/* Estilo do "track" (fundo da barra de rolagem) */
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1); /* Cor do fundo */
+    border-radius: 5px; /* Arredondar os cantos */
+}
+
+/* Estilo da barra de rolagem horizontal */
+::-webkit-scrollbar-horizontal {
+    height: 10px; /* Altura da barra horizontal */
+}
+
+/* Estilo da barra de rolagem vertical */
+::-webkit-scrollbar-vertical {
+    width: 20px; /* Largura da barra vertical */
+}
+
+        /* Resetando margens e padding */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; 
+}
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #000; /* Fundo preto para toda a página */
+            color: white; /* Texto branco */
+            line-height: 1.6;
+        }
+
+        /* Estilizando a navbar */
+nav {
+    display: flex;
+    justify-content: space-between; /* Mantém o espaço entre logo e links */
+    align-items: center; /* Garante que todos os itens fiquem centralizados verticalmente */
+    padding: 7px 130px;
+    background-color: #000;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Traço separando a navbar */
+}
+        /* Centralizando logo dentro da navbar */
+.navbar-logo {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+}
+
+        .navbar-logo img {
+            width: 58px;
+        }
+
+	.navbar-links {
+        list-style: none;
+   	 display: flex;
+   	 gap: 2rem;
+   	 justify-content: center;  /* Centralizando os itens da navbar */
+   	 flex-grow: 5;
+	}
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .navbar-links a:hover {
+            color: #08dc04;
+        }
+
+        .navbar-social-icons {
+            font-size: 1.6rem;
+            color: white;
+        }
+
+        .navbar-social-icons a {
+            color: white;
+            margin-left: 0.6rem;
+            transition: color 0.3s;
+        }
+
+        .navbar-social-icons a:hover {
+            color:#08dc04;
+        }
+
+        /* Bloco de Introdução */
+.intro-section {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background-color: #000;
+    height: 100vh;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 80px;
+    overflow: hidden;
+    z-index: 0; /* Garantindo que o conteúdo da introdução fique em frente ao grid */
+}
+
+        /* Grid Infinito */
+        #grid-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.1s linear;
+            z-index: -1;  /* Garantir que o grid fique atrás do conteúdo */
+        }
+
+        .grid-cell {
+            width: 70px;
+            height: 70px;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-sizing: border-box;
+            background-color: rgba(255, 255, 255, 0); /* Células com leve transparência */
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .intro-section h1 {
+            font-family: 'Righteous', sans-serif; /* Fonte Righteous para o título */
+            font-size: 4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            z-index: 1;  /* Garantir que o título fique na frente */
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+            z-index: 1;  /* Garantir que o texto fique na frente */
+        }
+
+        .btn-green {
+     	background-color: #08dc04;
+    	color: white;
+   	 padding: 12px 45px;
+   	 font-size: 1.1rem;
+   	 border: none;
+   	 cursor: pointer;
+   	 border-radius: 10px;
+  	  text-decoration: none;
+  	  display: inline-block;
+	 box-shadow: 0 0 0px #08dc04, 0 0 0px #08dc04, 0 0 50px #08dc04;
+  	  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+	}	
+
+	.btn-green:hover {
+   	 background-color: #04c604;
+	 box-shadow: 0 0 10px #08dc04, 0 0 0px #08dc04, 0 0 50px #08dc04;
+   	 transform: scale(1.1);
+   	 z-index: 2;
+	}
+
+        /* Seções */
+        section {
+            padding: 60px 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        section p {
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.6;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+#servicos {
+    text-align: center; /* Centraliza o conteúdo dentro da seção */
+    margin-top: 40px; /* Um pouco de espaço superior para a seção */
+}
+
+.servicos-list {
+    list-style: none; /* Remove as bolinhas padrão */
+    padding-left: 0; /* Remove o espaçamento da esquerda */
+    text-align: left; /* Alinha o texto à esquerda dentro da lista */
+    margin-top: 20px;
+    display: inline-block; /* Faz a lista se comportar como um bloco centralizado */
+}
+
+.servicos-list li {
+    position: relative;
+    padding-left: 30px; /* Espaçamento para a bolinha */
+    font-size: 1.2rem;
+    color: white; /* Texto branco */
+    margin-bottom: 10px;
+}
+
+.servicos-list li::before {
+    content: ''; /* Adiciona o conteúdo da bolinha */
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background-color: #08dc04; /* Cor verde */
+    border-radius: 50%; /* Deixa a bolinha redonda */
+}
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .navbar-social-icons {
+                font-size: 1.4rem;
+            }
+
+            .intro-section h1 {
+                font-size: 3rem;
+            }
+
+            .intro-section p {
+                font-size: 1rem;
+            }
+
+            .btn-green {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            section p {
+                font-size: 1rem;
+            }
+        }
+
+/* SOBRE */
+.sobre-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.sobre-container img {
+    max-width: 280px;
+    height: auto;
+}
+
+/* SERVIÇOS */
+.servicos-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.servicos-container img {
+    max-width: 280px;
+    height: auto;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .sobre-container,
+    .servicos-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .sobre-container img,
+    .servicos-container img {
+        max-width: 200px;
+    }
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+.sobre-imagem img,
+.servicos-imagem img {
+  animation: float 4s ease-in-out infinite;
+}
+
+.sobre-texto{
+  border: 1px solid #08dc04;   /* Borda verde */
+  border-radius: 15px;         /* Cantos arredondados */
+  padding: 30px;               /* Espaço interno */
+}
+
+.servicos-texto {
+  border: 1px solid #08dc04;   /* Borda verde */
+  border-radius: 15px;         /* Cantos arredondados */
+  padding: 30px 180px;               /* Espaço interno */
+  margin: 40px auto;
+  max-width: 1100px;  /* define a largura máxima */
+}
+
+
+.sobre-imagem img,
+.servicos-imagem img {
+  margin-top: 70px;  /* você pode aumentar ou reduzir esse valor */
+}
+#contato i {
+    color: #08dc04;   /* verde igual das bordas */
+    margin-right: 8px; /* espaço entre ícone e texto */
+}
+#contato a {
+    color: white;
+    text-decoration: none;
+}
+#contato a:hover {
+    color: #08dc04;
+}
+
+section h2 {
+    font-family: 'Righteous', sans-serif; /* mesma fonte do Daniel May */
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-transform: uppercase;             /* opcional, se quiser em maiúsculas */
+    text-align: center;                     /* mantém centralizado */
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="navbar-logo">
+            <img src="https://i.ibb.co/gM7Z3Q2h/Sem-T-tulo-1-Recuperado.png" alt="Logo Daniel May" draggable="false">
+        </div>
+        <ul class="navbar-links">
+            <li><a href="#sobre">SOBRE</a></li>
+            <li><a href="#exemplos">EXEMPLOS</a></li>
+            <li><a href="#servicos">SERVIÇOS</a></li>
+            <li><a href="#contato">CONTATO</a></li>
+        </ul>
+        <div class="navbar-social-icons">
+            <a href="https://wa.me/21976708117" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://discord.gg/GfrwcUBx" target="_blank"><i class="fab fa-discord"></i></a>
+        </div>
+    </nav>
+
+    <!-- Bloco de Introdução com Grid -->
+    <section class="intro-section">
+        <div id="grid-container"></div> <!-- Aqui estará o grid infinito -->
+        <div>
+            <h1>Daniel May</h1>
+            <p>Editor de vídeos | Motion Graphic Designer | After Effects | Vegas</p>
+            <a href="#sobre" class="btn-green">+ Saiba mais</a>
+        </div>
+    </section>
+
+    <!-- Seção SOBRE -->
+    <section id="sobre" class="sobre-section">
+        <div class="sobre-container">
+            <div class="sobre-texto">
+                <h2>Sobre mim</h2>
+                <p>Me chamo Daniel, tenho 17 anos e sou fascinado por edição de vídeo e motion design desde que me conheço por gente. Comecei a mexer nessas ferramentas de forma bem intuitiva, apenas por diversão, mas quanto mais eu mexia, mais sentia que poderia transformar essa "brincadeira" em algo sério. Agora, estou determinado a transformar minha paixão em profissão e fazer disso o meu futuro.</p>
+            </div>
+            <div class="sobre-imagem">
+                <img src="https://i.ibb.co/CpRhxVR3/vegas.png" alt="Vegas" draggable="false">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção EXEMPLOS -->
+<section id="exemplos">
+    <h2>Exemplos de Trabalhos</h2>
+    <!-- Vídeos -->
+    <div class="video-container">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/iB-faMRSOxI?si=acUMCTkzRlf-HzVU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/73x4PONJ5kA?si=KtfifRiandg_uY_m" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/OJGYabLoGSU?si=Nu0Pmur4UqLUB23e" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</section>
+
+    <!-- Seção SERVIÇOS -->
+    <section id="servicos" class="servicos-section">
+        <div class="servicos-container">
+            <div class="servicos-imagem">
+                <img src="https://i.ibb.co/TMZJ9YW0/after.png" alt="After Effects" draggable="false">
+            </div>
+            <div class="servicos-texto">
+                <h2>Serviços</h2>
+                <ul class="servicos-list">
+                    <li>Edição de vídeos longos</li>
+                    <li>Edição de vídeos curtos</li>
+                    <li>Motion Graphics</li>
+                </ul>
+                <p>*Para saber sobre precificação, entre em contato</p>
+            </div>
+        </div
+    </section>
+
+<section id="contato">
+    <h2>Contato</h2>
+    <p>
+        <i class="fa-solid fa-inbox"></i> E-mail: <a href="mailto:danielmay101010@gmail.com">danielmay101010@gmail.com</a><br>
+        <i class="fab fa-whatsapp"></i> Whatsapp: <a href="https://wa.me/21976708117" target="_blank">21976708117</a><br>
+        <i class="fab fa-discord"></i> Discord: <a href="https://discord.gg/GfrwcUBx" target="_blank">_danielmay</a>
+    </p>
+</section>
+
+    <script>
+        // Código do Grid Infinito
+        const gridContainer = document.getElementById('grid-container');
+        const gridCellSize = 50;  // Tamanho das células
+        let gridWidth = Math.ceil(window.innerWidth / gridCellSize);
+        let gridHeight = Math.ceil(window.innerHeight / gridCellSize);
+        let gridItems = [];  // Armazena as células
+
+        // Função para criar a grade inicial
+        function createGrid() {
+            gridContainer.innerHTML = '';  // Limpa o grid-container
+            gridItems = [];  // Limpa as células
+
+            for (let i = 0; i < gridWidth * 2; i++) {  // Criando 2 vezes o número de células para que o movimento não seja perceptível
+                const column = document.createElement('div');
+                column.classList.add('row');
+                for (let j = 0; j < gridHeight; j++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('grid-cell');
+                    column.appendChild(cell);
+                    gridItems.push(cell);
+                }
+                gridContainer.appendChild(column);
+            }
+        }
+
+        // Função para mover o grid
+        let offsetX = 0;
+        function moveGrid() {
+            offsetX -= 2;  // Velocidade de movimento
+
+            // Mover as células para a esquerda
+            gridContainer.style.transform = `translateX(${offsetX}px)`;
+
+            // Verificar se as células saíram da tela e recriar as colunas à direita, fora da tela
+            if (offsetX <= -gridWidth * gridCellSize) {
+                offsetX = 0;
+                gridContainer.appendChild(gridContainer.firstElementChild);  // Move a primeira coluna para o final
+                gridItems = gridItems.slice(gridHeight);  // Remove as células que saíram da tela
+                for (let i = 0; i < gridHeight; i++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('grid-cell');
+                    gridItems.push(cell);
+                }
+            }
+
+            requestAnimationFrame(moveGrid);  // Continua a animação
+        }
+
+        // Redimensionar a grid quando a janela for redimensionada
+        window.addEventListener('resize', () => {
+            gridWidth = Math.ceil(window.innerWidth / gridCellSize);
+            gridHeight = Math.ceil(window.innerHeight / gridCellSize);
+            createGrid();
+        });
+
+        // Iniciar
+        createGrid();
+        moveGrid();
+
+    </script>
+</body>
+</html>
